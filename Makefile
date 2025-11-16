@@ -1,21 +1,26 @@
 # Claude Code API - Simple & Working
 
 # Python targets
-install:
-	pip install -e .
-	pip install requests
+venv:
+	python3 -m venv venv
+	@echo "Virtual environment created. Activate with: source venv/bin/activate"
+
+install: venv
+	. venv/bin/activate && pip install --upgrade pip
+	. venv/bin/activate && pip install -e .
+	. venv/bin/activate && pip install requests
 
 test:
-	python -m pytest tests/ -v
+	. venv/bin/activate && python -m pytest tests/ -v
 
 test-real:
-	python tests/test_real_api.py
+	. venv/bin/activate && python tests/test_real_api.py
 
 start:
-	uvicorn claude_code_api.main:app --host 0.0.0.0 --port 8000 --reload --reload-exclude="*.db*" --reload-exclude="*.log"
+	. venv/bin/activate && uvicorn claude_code_api.main:app --host 0.0.0.0 --port 8000 --reload --reload-exclude="*.db*" --reload-exclude="*.log"
 
 start-prod:
-	uvicorn claude_code_api.main:app --host 0.0.0.0 --port 8000
+	. venv/bin/activate && uvicorn claude_code_api.main:app --host 0.0.0.0 --port 8000
 
 clean:
 	find . -name "*.pyc" -delete
